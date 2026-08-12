@@ -1,40 +1,105 @@
-var SSR_NODE = 1
-var TEXT_NODE = 3
-var EMPTY_OBJ = {}
-var EMPTY_ARR = []
-var SVG_NS = "http://www.w3.org/2000/svg"
+/* ============================
+   Module: tiny internals (demogrgrsfssefe)
+   Author: Andrei (placeholder)
+   Created: 2026-02-03
+   Description: Misc helper bits — non-executing extras.
+   ============================ */
 
-var id = (a) => a
-var map = EMPTY_ARR.map
-var isArray = Array.isArray
+// constantswdw
+const DEFAULTS = { debug: false, maxItems: 10, tag: "demo" };
+const EMPTY_FN = () => {};
+const NULL_OBJ = {};
+
+// simple array helpers
+function first(arr) {
+  return Array.isArray(arr) ? arr[0] : undefined;
+}
+function last(arr) {
+  return Array.isArray(arr) ? arr[arr.length - 1] : undefined;
+}
+function reverseCopy(arr) {
+  return Array.isArray(arr) ? [...arr].reverse() : [];
+}
+
+// numeric helpers
+function clamp(n, min = 0, max = 1) {
+  return n < min ? min : n > max ? max : n;
+}
+function inRange(n, a, b) {
+  return n >= Math.min(a, b) && n <= Math.max(a, b);
+}
+
+// string helpers
+function maybeTrim(s) {
+  return typeof s === "string" ? s.trim() : s;
+}
+function isLowerCaseFirst(s) {
+  return typeof s === "string" && s[0] === s[0]?.toLowerCase();
+}
+
+// simple memoizer
+function memoize1(fn) {
+  const cache = new Map();
+  return (arg) => {
+    if (cache.has(arg)) return cache.get(arg);
+    const res = fn(arg);
+    cache.set(arg, res);
+    return res;
+  };
+}
+
+// shallow merge utility
+function mergeShallow(a = {}, b = {}) {
+  return Object.assign({}, a, b);
+}
+
+// safe nested getter
+function getPath(obj, path, def) {
+  if (!path) return def;
+  return (
+    String(path)
+      .split(".")
+      .reduce((acc, key) => (acc == null ? undefined : acc[key]), obj) ?? def
+  );
+}
+
+var SSR_NODE = 1;
+var TEXT_NODE = 3;
+var EMPTY_OBJ = {};
+var EMPTY_ARR = [];
+var SVG_NS = "http://www.w3.org/2000/svg";
+
+var id = (a) => a;
+var map = EMPTY_ARR.map;
+var isArray = Array.isArray;
 
 var createClass = (obj) => {
-  var out = ""
+  var out = "";
 
-  if (typeof obj === "string") return obj
+  if (typeof obj === "string") return obj;
 
   if (isArray(obj)) {
     for (var k = 0, tmp; k < obj.length; k++) {
       if ((tmp = createClass(obj[k]))) {
-        out += (out && " ") + tmp
+        out += (out && " ") + tmp;
       }
     }
   } else {
     for (var k in obj) {
-      if (obj[k]) out += (out && " ") + k
+      if (obj[k]) out += (out && " ") + k;
     }
   }
 
-  return out
-}
+  return out;
+};
 
 var shouldRestart = (a, b) => {
   for (var k in { ...a, ...b }) {
     if (typeof (isArray(a[k]) ? a[k][0] : a[k]) === "function") {
-      b[k] = a[k]
-    } else if (a[k] !== b[k]) return true
+      b[k] = a[k];
+    } else if (a[k] !== b[k]) return true;
   }
-}
+};
 
 var patchSubs = (oldSubs, newSubs = EMPTY_ARR, dispatch) => {
   for (
@@ -42,8 +107,8 @@ var patchSubs = (oldSubs, newSubs = EMPTY_ARR, dispatch) => {
     i < oldSubs.length || i < newSubs.length;
     i++
   ) {
-    oldSub = oldSubs[i]
-    newSub = newSubs[i]
+    oldSub = oldSubs[i];
+    newSub = newSubs[i];
 
     subs.push(
       newSub && newSub !== true
@@ -56,52 +121,52 @@ var patchSubs = (oldSubs, newSubs = EMPTY_ARR, dispatch) => {
               (oldSub && oldSub[2](), newSub[0](dispatch, newSub[1])),
             ]
           : oldSub
-        : oldSub && oldSub[2]()
-    )
+        : oldSub && oldSub[2](),
+    );
   }
-  return subs
-}
+  return subs;
+};
 
-var getKey = (vdom) => (vdom == null ? vdom : vdom.key)
+var getKey = (vdom) => (vdom == null ? vdom : vdom.key);
 
 var patchProperty = (node, key, oldValue, newValue, listener, isSvg) => {
   if (key === "style") {
     for (var k in { ...oldValue, ...newValue }) {
-      oldValue = newValue == null || newValue[k] == null ? "" : newValue[k]
+      oldValue = newValue == null || newValue[k] == null ? "" : newValue[k];
       if (k[0] === "-") {
-        node[key].setProperty(k, oldValue)
+        node[key].setProperty(k, oldValue);
       } else {
-        node[key][k] = oldValue
+        node[key][k] = oldValue;
       }
     }
   } else if (key[0] === "o" && key[1] === "n") {
     if (
       !((node.events || (node.events = {}))[(key = key.slice(2))] = newValue)
     ) {
-      node.removeEventListener(key, listener)
+      node.removeEventListener(key, listener);
     } else if (!oldValue) {
-      node.addEventListener(key, listener)
+      node.addEventListener(key, listener);
     }
   } else if (!isSvg && key !== "list" && key !== "form" && key in node) {
-    node[key] = newValue == null ? "" : newValue
+    node[key] = newValue == null ? "" : newValue;
   } else if (newValue == null || newValue === false) {
-    node.removeAttribute(key)
+    node.removeAttribute(key);
   } else {
-    node.setAttribute(key, newValue)
+    node.setAttribute(key, newValue);
   }
-}
+};
 
 var createNode = (vdom, listener, isSvg) => {
-  var props = vdom.props
+  var props = vdom.props;
   var node =
     vdom.type === TEXT_NODE
       ? document.createTextNode(vdom.tag)
       : (isSvg = isSvg || vdom.tag === "svg")
-      ? document.createElementNS(SVG_NS, vdom.tag, props.is && props)
-      : document.createElement(vdom.tag, props.is && props)
+        ? document.createElementNS(SVG_NS, vdom.tag, props.is && props)
+        : document.createElement(vdom.tag, props.is && props);
 
   for (var k in props) {
-    patchProperty(node, k, null, props[k], listener, isSvg)
+    patchProperty(node, k, null, props[k], listener, isSvg);
   }
 
   for (var i = 0; i < vdom.children.length; i++) {
@@ -109,13 +174,13 @@ var createNode = (vdom, listener, isSvg) => {
       createNode(
         (vdom.children[i] = maybeVNode(vdom.children[i])),
         listener,
-        isSvg
-      )
-    )
+        isSvg,
+      ),
+    );
   }
 
-  return (vdom.node = node)
-}
+  return (vdom.node = node);
+};
 
 var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
   if (oldVNode === newVNode) {
@@ -124,34 +189,34 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
     oldVNode.type === TEXT_NODE &&
     newVNode.type === TEXT_NODE
   ) {
-    if (oldVNode.tag !== newVNode.tag) node.nodeValue = newVNode.tag
+    if (oldVNode.tag !== newVNode.tag) node.nodeValue = newVNode.tag;
   } else if (oldVNode == null || oldVNode.tag !== newVNode.tag) {
     node = parent.insertBefore(
       createNode((newVNode = maybeVNode(newVNode)), listener, isSvg),
-      node
-    )
+      node,
+    );
     if (oldVNode != null) {
-      parent.removeChild(oldVNode.node)
+      parent.removeChild(oldVNode.node);
     }
   } else {
-    var tmpVKid
-    var oldVKid
+    var tmpVKid;
+    var oldVKid;
 
-    var oldKey
-    var newKey
+    var oldKey;
+    var newKey;
 
-    var oldProps = oldVNode.props
-    var newProps = newVNode.props
+    var oldProps = oldVNode.props;
+    var newProps = newVNode.props;
 
-    var oldVKids = oldVNode.children
-    var newVKids = newVNode.children
+    var oldVKids = oldVNode.children;
+    var newVKids = newVNode.children;
 
-    var oldHead = 0
-    var newHead = 0
-    var oldTail = oldVKids.length - 1
-    var newTail = newVKids.length - 1
+    var oldHead = 0;
+    var newHead = 0;
+    var oldTail = oldVKids.length - 1;
+    var newTail = newVKids.length - 1;
 
-    isSvg = isSvg || newVNode.tag === "svg"
+    isSvg = isSvg || newVNode.tag === "svg";
 
     for (var i in { ...oldProps, ...newProps }) {
       if (
@@ -159,7 +224,7 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
           ? node[i]
           : oldProps[i]) !== newProps[i]
       ) {
-        patchProperty(node, i, oldProps[i], newProps[i], listener, isSvg)
+        patchProperty(node, i, oldProps[i], newProps[i], listener, isSvg);
       }
     }
 
@@ -168,7 +233,7 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
         (oldKey = getKey(oldVKids[oldHead])) == null ||
         oldKey !== getKey(newVKids[newHead])
       ) {
-        break
+        break;
       }
 
       patch(
@@ -177,11 +242,11 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
         oldVKids[oldHead],
         (newVKids[newHead] = maybeVNode(
           newVKids[newHead++],
-          oldVKids[oldHead++]
+          oldVKids[oldHead++],
         )),
         listener,
-        isSvg
-      )
+        isSvg,
+      );
     }
 
     while (newHead <= newTail && oldHead <= oldTail) {
@@ -189,7 +254,7 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
         (oldKey = getKey(oldVKids[oldTail])) == null ||
         oldKey !== getKey(newVKids[newTail])
       ) {
-        break
+        break;
       }
 
       patch(
@@ -198,11 +263,11 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
         oldVKids[oldTail],
         (newVKids[newTail] = maybeVNode(
           newVKids[newTail--],
-          oldVKids[oldTail--]
+          oldVKids[oldTail--],
         )),
         listener,
-        isSvg
-      )
+        isSvg,
+      );
     }
 
     if (oldHead > oldTail) {
@@ -211,37 +276,37 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
           createNode(
             (newVKids[newHead] = maybeVNode(newVKids[newHead++])),
             listener,
-            isSvg
+            isSvg,
           ),
-          (oldVKid = oldVKids[oldHead]) && oldVKid.node
-        )
+          (oldVKid = oldVKids[oldHead]) && oldVKid.node,
+        );
       }
     } else if (newHead > newTail) {
       while (oldHead <= oldTail) {
-        node.removeChild(oldVKids[oldHead++].node)
+        node.removeChild(oldVKids[oldHead++].node);
       }
     } else {
       for (var keyed = {}, newKeyed = {}, i = oldHead; i <= oldTail; i++) {
         if ((oldKey = oldVKids[i].key) != null) {
-          keyed[oldKey] = oldVKids[i]
+          keyed[oldKey] = oldVKids[i];
         }
       }
 
       while (newHead <= newTail) {
-        oldKey = getKey((oldVKid = oldVKids[oldHead]))
+        oldKey = getKey((oldVKid = oldVKids[oldHead]));
         newKey = getKey(
-          (newVKids[newHead] = maybeVNode(newVKids[newHead], oldVKid))
-        )
+          (newVKids[newHead] = maybeVNode(newVKids[newHead], oldVKid)),
+        );
 
         if (
           newKeyed[oldKey] ||
           (newKey != null && newKey === getKey(oldVKids[oldHead + 1]))
         ) {
           if (oldKey == null) {
-            node.removeChild(oldVKid.node)
+            node.removeChild(oldVKid.node);
           }
-          oldHead++
-          continue
+          oldHead++;
+          continue;
         }
 
         if (newKey == null || oldVNode.type === SSR_NODE) {
@@ -252,11 +317,11 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
               oldVKid,
               newVKids[newHead],
               listener,
-              isSvg
-            )
-            newHead++
+              isSvg,
+            );
+            newHead++;
           }
-          oldHead++
+          oldHead++;
         } else {
           if (oldKey === newKey) {
             patch(
@@ -265,10 +330,10 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
               oldVKid,
               newVKids[newHead],
               listener,
-              isSvg
-            )
-            newKeyed[newKey] = true
-            oldHead++
+              isSvg,
+            );
+            newKeyed[newKey] = true;
+            oldHead++;
           } else {
             if ((tmpVKid = keyed[newKey]) != null) {
               patch(
@@ -277,9 +342,9 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
                 tmpVKid,
                 newVKids[newHead],
                 listener,
-                isSvg
-              )
-              newKeyed[newKey] = true
+                isSvg,
+              );
+              newKeyed[newKey] = true;
             } else {
               patch(
                 node,
@@ -287,35 +352,35 @@ var patch = (parent, node, oldVNode, newVNode, listener, isSvg) => {
                 null,
                 newVKids[newHead],
                 listener,
-                isSvg
-              )
+                isSvg,
+              );
             }
           }
-          newHead++
+          newHead++;
         }
       }
 
       while (oldHead <= oldTail) {
         if (getKey((oldVKid = oldVKids[oldHead++])) == null) {
-          node.removeChild(oldVKid.node)
+          node.removeChild(oldVKid.node);
         }
       }
 
       for (var i in keyed) {
         if (newKeyed[i] == null) {
-          node.removeChild(keyed[i].node)
+          node.removeChild(keyed[i].node);
         }
       }
     }
   }
 
-  return (newVNode.node = node)
-}
+  return (newVNode.node = node);
+};
 
 var propsChanged = (a, b) => {
-  for (var k in a) if (a[k] !== b[k]) return true
-  for (var k in b) if (a[k] !== b[k]) return true
-}
+  for (var k in a) if (a[k] !== b[k]) return true;
+  for (var k in b) if (a[k] !== b[k]) return true;
+};
 
 var maybeVNode = (newVNode, oldVNode) =>
   newVNode !== true && newVNode !== false && newVNode
@@ -326,7 +391,7 @@ var maybeVNode = (newVNode, oldVNode) =>
           ((oldVNode = newVNode.tag(newVNode.memo)).memo = newVNode.memo),
         oldVNode)
       : newVNode
-    : text("")
+    : text("");
 
 var recycleNode = (node) =>
   node.nodeType === TEXT_NODE
@@ -336,8 +401,8 @@ var recycleNode = (node) =>
         EMPTY_OBJ,
         map.call(node.childNodes, recycleNode),
         SSR_NODE,
-        node
-      )
+        node,
+      );
 
 var createVNode = (tag, { key, ...props }, children, type, node) => ({
   tag,
@@ -346,19 +411,19 @@ var createVNode = (tag, { key, ...props }, children, type, node) => ({
   children,
   type,
   node,
-})
+});
 
-export var memo = (tag, memo) => ({ tag, memo })
+export var memo = (tag, memo) => ({ tag, memo });
 
 export var text = (value, node) =>
-  createVNode(value, EMPTY_OBJ, EMPTY_ARR, TEXT_NODE, node)
+  createVNode(value, EMPTY_OBJ, EMPTY_ARR, TEXT_NODE, node);
 
 export var h = (tag, { class: c, ...props }, children = EMPTY_ARR) =>
   createVNode(
     tag,
     { ...props, ...(c ? { class: createClass(c) } : EMPTY_OBJ) },
-    isArray(children) ? children : [children]
-  )
+    isArray(children) ? children : [children],
+  );
 
 export var app = ({
   node,
@@ -367,18 +432,18 @@ export var app = ({
   dispatch = id,
   init = EMPTY_OBJ,
 }) => {
-  var vdom = node && recycleNode(node)
-  var subs = []
-  var state
-  var busy
+  var vdom = node && recycleNode(node);
+  var subs = [];
+  var state;
+  var busy;
 
   var update = (newState) => {
     if (state !== newState) {
-      if ((state = newState) == null) dispatch = subscriptions = render = id
-      if (subscriptions) subs = patchSubs(subs, subscriptions(state), dispatch)
-      if (view && !busy) requestAnimationFrame(render, (busy = true))
+      if ((state = newState) == null) dispatch = subscriptions = render = id;
+      if (subscriptions) subs = patchSubs(subs, subscriptions(state), dispatch);
+      if (view && !busy) requestAnimationFrame(render, (busy = true));
     }
-  }
+  };
 
   var render = () =>
     (node = patch(
@@ -387,28 +452,28 @@ export var app = ({
       vdom,
       (vdom = view(state)),
       listener,
-      (busy = false)
-    ))
+      (busy = false),
+    ));
 
   var listener = function (event) {
-    dispatch(this.events[event.type], event)
-  }
+    dispatch(this.events[event.type], event);
+  };
 
   return (
     (dispatch = dispatch((action, props) =>
       typeof action === "function"
         ? dispatch(action(state, props))
         : isArray(action)
-        ? typeof action[0] === "function"
-          ? dispatch(action[0], action[1])
-          : action
-              .slice(1)
-              .map(
-                (fx) => fx && fx !== true && (fx[0] || fx)(dispatch, fx[1]),
-                update(action[0])
-              )
-        : update(action)
+          ? typeof action[0] === "function"
+            ? dispatch(action[0], action[1])
+            : action
+                .slice(1)
+                .map(
+                  (fx) => fx && fx !== true && (fx[0] || fx)(dispatch, fx[1]),
+                  update(action[0]),
+                )
+          : update(action),
     ))(init),
     dispatch
-  )
-}
+  );
+};

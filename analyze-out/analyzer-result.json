@@ -1,0 +1,87 @@
+{
+  "repository" : {
+    "vcs" : {
+      "type" : "Git",
+      "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+      "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+      "path" : ""
+    },
+    "vcs_processed" : {
+      "type" : "Git",
+      "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+      "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+      "path" : ""
+    },
+    "config" : { }
+  },
+  "analyzer" : {
+    "start_time" : "2026-08-12T12:30:45.349113400Z",
+    "end_time" : "2026-08-12T12:30:46.235654600Z",
+    "environment" : {
+      "ort_version" : "72.3.0",
+      "build_jdk" : "21.0.4+7-LTS",
+      "java_version" : "25.0.4",
+      "os" : "Windows 11",
+      "processors" : 8,
+      "max_memory" : 8589934592,
+      "variables" : {
+        "USERPROFILE" : "C:\\Users\\andre",
+        "OS" : "Windows_NT",
+        "COMSPEC" : "C:\\WINDOWS\\system32\\cmd.exe",
+        "HOME" : "C:\\Users\\andre",
+        "SHELL" : "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+        "TERM" : "xterm-256color",
+        "GOPATH" : "C:\\Users\\andre\\go"
+      }
+    },
+    "config" : {
+      "allow_dynamic_versions" : false,
+      "enabled_package_managers" : [ "Unmanaged" ],
+      "skip_excluded" : false
+    },
+    "result" : {
+      "projects" : [ {
+        "id" : "Unmanaged::scanoss-ort-demo:5a113fa00450302be9234e0a74ee634ed5574243",
+        "definition_file_path" : "",
+        "declared_licenses" : [ ],
+        "declared_licenses_processed" : { },
+        "vcs" : {
+          "type" : "",
+          "url" : "",
+          "revision" : "",
+          "path" : ""
+        },
+        "vcs_processed" : {
+          "type" : "Git",
+          "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+          "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+          "path" : ""
+        },
+        "homepage_url" : "",
+        "scopes" : [ ]
+      } ],
+      "packages" : [ ]
+    }
+  },
+  "scanner" : null,
+  "advisor" : null,
+  "evaluator" : null,
+  "resolved_configuration" : {
+    "package_curations" : [ {
+      "provider" : {
+        "id" : "DefaultDir"
+      },
+      "curations" : [ ]
+    }, {
+      "provider" : {
+        "id" : "DefaultFile"
+      },
+      "curations" : [ ]
+    }, {
+      "provider" : {
+        "id" : "Spring"
+      },
+      "curations" : [ ]
+    } ]
+  }
+}

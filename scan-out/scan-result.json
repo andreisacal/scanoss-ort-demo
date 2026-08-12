@@ -1,0 +1,414 @@
+{
+  "repository" : {
+    "vcs" : {
+      "type" : "Git",
+      "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+      "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+      "path" : ""
+    },
+    "vcs_processed" : {
+      "type" : "Git",
+      "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+      "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+      "path" : ""
+    },
+    "config" : { }
+  },
+  "analyzer" : {
+    "start_time" : "2026-08-12T12:30:45.349113400Z",
+    "end_time" : "2026-08-12T12:30:46.235654600Z",
+    "environment" : {
+      "ort_version" : "72.3.0",
+      "build_jdk" : "21.0.4+7-LTS",
+      "java_version" : "25.0.4",
+      "os" : "Windows 11",
+      "processors" : 8,
+      "max_memory" : 8589934592,
+      "variables" : {
+        "USERPROFILE" : "C:\\Users\\andre",
+        "OS" : "Windows_NT",
+        "COMSPEC" : "C:\\WINDOWS\\system32\\cmd.exe",
+        "HOME" : "C:\\Users\\andre",
+        "SHELL" : "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+        "TERM" : "xterm-256color",
+        "GOPATH" : "C:\\Users\\andre\\go"
+      }
+    },
+    "config" : {
+      "allow_dynamic_versions" : false,
+      "enabled_package_managers" : [ "Unmanaged" ],
+      "skip_excluded" : false
+    },
+    "result" : {
+      "projects" : [ {
+        "id" : "Unmanaged::scanoss-ort-demo:5a113fa00450302be9234e0a74ee634ed5574243",
+        "definition_file_path" : "",
+        "declared_licenses" : [ ],
+        "declared_licenses_processed" : { },
+        "vcs" : {
+          "type" : "",
+          "url" : "",
+          "revision" : "",
+          "path" : ""
+        },
+        "vcs_processed" : {
+          "type" : "Git",
+          "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+          "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+          "path" : ""
+        },
+        "homepage_url" : "",
+        "scopes" : [ ]
+      } ],
+      "packages" : [ ]
+    }
+  },
+  "scanner" : {
+    "start_time" : "2026-08-12T12:30:57.084077600Z",
+    "end_time" : "2026-08-12T12:31:08.131055900Z",
+    "environment" : {
+      "ort_version" : "72.3.0",
+      "build_jdk" : "21.0.4+7-LTS",
+      "java_version" : "25.0.4",
+      "os" : "Windows 11",
+      "processors" : 8,
+      "max_memory" : 8589934592,
+      "variables" : {
+        "USERPROFILE" : "C:\\Users\\andre",
+        "OS" : "Windows_NT",
+        "COMSPEC" : "C:\\WINDOWS\\system32\\cmd.exe",
+        "HOME" : "C:\\Users\\andre",
+        "SHELL" : "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+        "TERM" : "xterm-256color",
+        "GOPATH" : "C:\\Users\\andre\\go"
+      }
+    },
+    "config" : {
+      "skip_concluded" : false,
+      "skip_excluded" : false,
+      "include_files_without_findings" : false,
+      "detected_license_mapping" : {
+        "LicenseRef-scancode-agpl-generic-additional-terms" : "NOASSERTION",
+        "LicenseRef-scancode-free-unknown" : "NOASSERTION",
+        "LicenseRef-scancode-generic-cla" : "NOASSERTION",
+        "LicenseRef-scancode-generic-exception" : "NOASSERTION",
+        "LicenseRef-scancode-generic-export-compliance" : "NOASSERTION",
+        "LicenseRef-scancode-generic-tos" : "NOASSERTION",
+        "LicenseRef-scancode-generic-trademark" : "NOASSERTION",
+        "LicenseRef-scancode-gpl-generic-additional-terms" : "NOASSERTION",
+        "LicenseRef-scancode-other-copyleft" : "NOASSERTION",
+        "LicenseRef-scancode-other-permissive" : "NOASSERTION",
+        "LicenseRef-scancode-patent-disclaimer" : "NOASSERTION",
+        "LicenseRef-scancode-unknown" : "NOASSERTION",
+        "LicenseRef-scancode-unknown-license-reference" : "NOASSERTION",
+        "LicenseRef-scancode-unknown-spdx" : "NOASSERTION",
+        "LicenseRef-scancode-warranty-disclaimer" : "NOASSERTION"
+      },
+      "scanners" : {
+        "SCANOSS" : {
+          "options" : {
+            "apiUrl" : "https://api.scanoss.com"
+          }
+        }
+      },
+      "ignore_patterns" : [ "**/*.ort.yml", "**/*.spdx.yml", "**/*.spdx.yaml", "**/*.spdx.json", "**/META-INF/DEPENDENCIES", "**/META-INF/DEPENDENCIES.txt", "**/META-INF/NOTICE", "**/META-INF/NOTICE.txt" ]
+    },
+    "provenances" : [ {
+      "id" : "Unmanaged::scanoss-ort-demo:5a113fa00450302be9234e0a74ee634ed5574243",
+      "package_provenance" : {
+        "vcs_info" : {
+          "type" : "Git",
+          "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+          "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+          "path" : ""
+        },
+        "resolved_revision" : "5a113fa00450302be9234e0a74ee634ed5574243"
+      }
+    } ],
+    "scan_results" : [ {
+      "provenance" : {
+        "vcs_info" : {
+          "type" : "Git",
+          "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+          "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+          "path" : ""
+        },
+        "resolved_revision" : "5a113fa00450302be9234e0a74ee634ed5574243"
+      },
+      "scanner" : {
+        "name" : "SCANOSS",
+        "version" : "0.12.0",
+        "configuration" : ""
+      },
+      "summary" : {
+        "start_time" : "2026-08-12T12:31:03.840651200Z",
+        "end_time" : "2026-08-12T12:31:04.827533800Z",
+        "licenses" : [ {
+          "license" : "MIT",
+          "location" : {
+            "path" : "index.d.ts",
+            "start_line" : -1,
+            "end_line" : -1
+          },
+          "score" : 100.0
+        }, {
+          "license" : "MIT",
+          "location" : {
+            "path" : "index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          },
+          "score" : 100.0
+        }, {
+          "license" : "MIT",
+          "location" : {
+            "path" : "packages/dom/index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          },
+          "score" : 100.0
+        }, {
+          "license" : "MIT",
+          "location" : {
+            "path" : "packages/events/index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          },
+          "score" : 100.0
+        }, {
+          "license" : "MIT",
+          "location" : {
+            "path" : "packages/html/index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          },
+          "score" : 100.0
+        }, {
+          "license" : "MIT",
+          "location" : {
+            "path" : "packages/svg/index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          },
+          "score" : 100.0
+        }, {
+          "license" : "MIT",
+          "location" : {
+            "path" : "packages/time/index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          },
+          "score" : 100.0
+        }, {
+          "license" : "MIT",
+          "location" : {
+            "path" : "tests/index.test.js",
+            "start_line" : -1,
+            "end_line" : -1
+          },
+          "score" : 100.0
+        } ],
+        "copyrights" : [ {
+          "statement" : "Copyright    Jorge Bucaran <<https:  jorgebucaran.com>>",
+          "location" : {
+            "path" : "index.d.ts",
+            "start_line" : -1,
+            "end_line" : -1
+          }
+        }, {
+          "statement" : "Copyright    Jorge Bucaran <<https:  jorgebucaran.com>>",
+          "location" : {
+            "path" : "index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          }
+        }, {
+          "statement" : "Copyright    Jorge Bucaran <<https:  jorgebucaran.com>>",
+          "location" : {
+            "path" : "packages\\time\\index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          }
+        }, {
+          "statement" : "Copyright    Jorge Bucaran <<https:  jorgebucaran.com>>",
+          "location" : {
+            "path" : "tests\\index.test.js",
+            "start_line" : -1,
+            "end_line" : -1
+          }
+        }, {
+          "statement" : "Copyright .. Jorge Bucaran <<https:  jorgebucaran.com>>",
+          "location" : {
+            "path" : "index.d.ts",
+            "start_line" : -1,
+            "end_line" : -1
+          }
+        }, {
+          "statement" : "Copyright .. Jorge Bucaran <<https:  jorgebucaran.com>>",
+          "location" : {
+            "path" : "index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          }
+        }, {
+          "statement" : "Copyright .. Jorge Bucaran <<https:  jorgebucaran.com>>",
+          "location" : {
+            "path" : "packages\\time\\index.js",
+            "start_line" : -1,
+            "end_line" : -1
+          }
+        }, {
+          "statement" : "Copyright .. Jorge Bucaran <<https:  jorgebucaran.com>>",
+          "location" : {
+            "path" : "tests\\index.test.js",
+            "start_line" : -1,
+            "end_line" : -1
+          }
+        } ]
+      }
+    } ],
+    "scanners" : {
+      "Unmanaged::scanoss-ort-demo:5a113fa00450302be9234e0a74ee634ed5574243" : [ "SCANOSS" ]
+    },
+    "files" : [ {
+      "provenance" : {
+        "vcs_info" : {
+          "type" : "Git",
+          "url" : "https://github.com/andreisacal/scanoss-ort-demo.git",
+          "revision" : "5a113fa00450302be9234e0a74ee634ed5574243",
+          "path" : ""
+        },
+        "resolved_revision" : "5a113fa00450302be9234e0a74ee634ed5574243"
+      },
+      "files" : [ {
+        "path" : ".github/workflows/ci.yml",
+        "sha1" : "2cc9a4ffad7529e187c471fe3f397b5a964619c1"
+      }, {
+        "path" : ".gitignore",
+        "sha1" : "79d3188c0d7456592e4a05c55738b59e0332ff45"
+      }, {
+        "path" : "LICENSE.md",
+        "sha1" : "7941aebfd9500edccf50130dee6a7cff0e4bc536"
+      }, {
+        "path" : "README.md",
+        "sha1" : "1c72863c20ffcdd44a1bfecb40a9bd2020e2e59d"
+      }, {
+        "path" : "docs/api/app.md",
+        "sha1" : "33aac569fe9ed2b6fa1089debc5c423f9d226a33"
+      }, {
+        "path" : "docs/api/h.md",
+        "sha1" : "4f757c1c08c1acfff2432791c2432230541293cd"
+      }, {
+        "path" : "docs/api/memo.md",
+        "sha1" : "bb9eab4ea68f1f19a4cf24abaaed657f049e6bef"
+      }, {
+        "path" : "docs/api/text.md",
+        "sha1" : "4a70de340be4ebb0a36481dfeacab9bba94b17bd"
+      }, {
+        "path" : "docs/architecture/actions.md",
+        "sha1" : "618ba96de3917485be8c4a05a43fda7ec229d9ea"
+      }, {
+        "path" : "docs/architecture/dispatch.md",
+        "sha1" : "165c6b060b7050f6f1c798c63b73ad9c4549d47c"
+      }, {
+        "path" : "docs/architecture/effects.md",
+        "sha1" : "2f05a50b60900bc9ad98683c29791f57e4e0547c"
+      }, {
+        "path" : "docs/architecture/flowchart.md",
+        "sha1" : "ca7d3e691b6368437d0615d184a803c035fd2a4c"
+      }, {
+        "path" : "docs/architecture/state.md",
+        "sha1" : "19196377daf5b0cfe2b10ed5afaf3c9686346a8a"
+      }, {
+        "path" : "docs/architecture/subscriptions.md",
+        "sha1" : "5abbd159b75aca98b013b7f481139392c2f4a434"
+      }, {
+        "path" : "docs/architecture/views.md",
+        "sha1" : "ca62ef6718989d7b8d5ec1cb81b09ae07cc92441"
+      }, {
+        "path" : "docs/reference.md",
+        "sha1" : "304fb3d7c2b24a7489d90015418d352c5eac0e7a"
+      }, {
+        "path" : "docs/tutorial.md",
+        "sha1" : "c7cab78e6f8aae2e7580aff85a2be5903d569389"
+      }, {
+        "path" : "index.d.ts",
+        "sha1" : "7ac4dda856894bf06ba5fb92bd401b689f316e48"
+      }, {
+        "path" : "index.js",
+        "sha1" : "6eeec5525cbb4821365e2ed7b616e1e4634145ed"
+      }, {
+        "path" : "package.json",
+        "sha1" : "076cf8ea38548e5f56f2d67192c2412039d49a60"
+      }, {
+        "path" : "packages/dom/README.md",
+        "sha1" : "5a30d34f0b0fe11cdc00e88305dbc4742b788af6"
+      }, {
+        "path" : "packages/dom/index.js",
+        "sha1" : "e9b79d9e1088f5e28a575ae4f3bf47f55319e85d"
+      }, {
+        "path" : "packages/dom/package.json",
+        "sha1" : "a804b90b70e2c7bb6769f8b0a8ffd2eae986b6e5"
+      }, {
+        "path" : "packages/events/README.md",
+        "sha1" : "762f8f31e319e3f4633c801aa3eaa412e3d3c98c"
+      }, {
+        "path" : "packages/events/index.js",
+        "sha1" : "066634594fb10ccfcd77c45f7cea612bf6b9b92e"
+      }, {
+        "path" : "packages/events/package.json",
+        "sha1" : "8c14d4067427539508574871f40373b48e445a32"
+      }, {
+        "path" : "packages/html/README.md",
+        "sha1" : "effbfc4d3465ccda3732d997a43b104fb9f5204a"
+      }, {
+        "path" : "packages/html/index.js",
+        "sha1" : "65d6ec39fe5d2a66b02460bcb89f8fab8adeefe9"
+      }, {
+        "path" : "packages/html/package.json",
+        "sha1" : "cbc16a1db8ac8f41f2da60c7d2b9e38f3cc5bf45"
+      }, {
+        "path" : "packages/svg/README.md",
+        "sha1" : "5bc6f3f4351530e10be0b68bfbe5f9fdb96624b3"
+      }, {
+        "path" : "packages/svg/index.js",
+        "sha1" : "9324cbc6d298a580717baeda202842ecc33b0c43"
+      }, {
+        "path" : "packages/svg/package.json",
+        "sha1" : "1cfb5ce7b0abbe5499d73d96eafe243f4dfec19f"
+      }, {
+        "path" : "packages/time/README.md",
+        "sha1" : "0166cc36902589e3b2ec291c81280c40a1dbe901"
+      }, {
+        "path" : "packages/time/index.js",
+        "sha1" : "c0e14fb82adfc8620e97acd8c3a6054e3a681744"
+      }, {
+        "path" : "packages/time/package.json",
+        "sha1" : "c40c802c60b3001ed2d40eee81869e74dd3b2892"
+      }, {
+        "path" : "tests/index.test.js",
+        "sha1" : "b1c5ee045700e1d7d6b899d2cafe0b22f0ad0984"
+      } ]
+    } ]
+  },
+  "advisor" : null,
+  "evaluator" : null,
+  "resolved_configuration" : {
+    "package_curations" : [ {
+      "provider" : {
+        "id" : "DefaultDir"
+      },
+      "curations" : [ ]
+    }, {
+      "provider" : {
+        "id" : "DefaultFile"
+      },
+      "curations" : [ ]
+    }, {
+      "provider" : {
+        "id" : "Spring"
+      },
+      "curations" : [ ]
+    } ]
+  }
+}
